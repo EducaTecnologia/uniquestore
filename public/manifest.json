@@ -1,0 +1,18 @@
+{
+  "short_name": "Unique Music",
+  "name": "Unique Music - Instrumentos Musicais & Áudio Pro",
+  "description": "Sua Loja Online de Instrumentos Musicais. Guitarras, violões, teclados, pianos digitais, baterias, amplificadores e áudio profissional.",
+  "icons": [
+    {
+      "src": "/assets/aistudio/1796267986298_c8c13e4b.jpg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#000000",
+  "theme_color": "#0F172A",
+  "display": "standalone",
+  "orientation": "portrait"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Unique Store - Sua Loja Online de Instrumentos Musicais",
+  "description": "Plataforma Unique Store - Loja online de instrumentos Musicais com experiência mobile-first, estoque FEFO em tempo real e dashboards por perfil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
