@@ -46,6 +46,7 @@ import {
   formatCep,
 } from '../utils/shipping';
 import { resolveCompanyBySlugOrName } from '../utils/companyDirectory';
+import { sanitizeImageUrl } from '../utils/imageOptimizer';
 
 export interface PosSaleInput {
   items: { product: Product; quantity: number }[];
@@ -330,17 +331,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     const normalizedStored = stored.map((p) => {
       const init = INITIAL_PRODUCTS.find((ip) => ip.id === p.id);
+      const resolvedImage = init ? init.image : sanitizeImageUrl(p.image, p.categoryId);
       if (needsOutOfStockSeed && (p.id === 'prod-tec-4' || p.id === 'prod-sop-1')) {
-        return { ...p, image: init ? init.image : p.image, stock: 0, lots: [] };
+        return { ...p, image: resolvedImage, stock: 0, lots: [] };
       }
-      return init ? { ...p, image: init.image } : p;
+      return { ...p, image: resolvedImage };
     });
     const existingIds = new Set(normalizedStored.map((p) => p.id));
     const missingInitial = INITIAL_PRODUCTS.filter((ip) => !existingIds.has(ip.id));
     return [...normalizedStored, ...missingInitial];
   });
   const [categories] = useState<Category[]>(CATEGORIES);
-  const [cart, setCart] = useState<CartItem[]>(() => getStored('cart', []));
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    const stored = getStored<CartItem[]>('cart', []);
+    return stored.map((item) => {
+      const init = INITIAL_PRODUCTS.find((p) => p.id === item.product.id);
+      return {
+        ...item,
+        product: {
+          ...item.product,
+          image: init ? init.image : sanitizeImageUrl(item.product.image, item.product.categoryId),
+        },
+      };
+    });
+  });
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [orders, setOrders] = useState<Order[]>(() => {
     const stored = getStored<Order[]>('orders', INITIAL_ORDERS);
@@ -348,10 +362,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...o,
       items: o.items.map((item) => {
         const prod = INITIAL_PRODUCTS.find((p) => p.id === item.productId);
-        if ((!item.productImage || item.productImage.startsWith('/src/assets')) && prod) {
+        if (prod) {
           return { ...item, productImage: prod.image };
         }
-        return item;
+        return { ...item, productImage: sanitizeImageUrl(item.productImage) };
       })
     }));
   });
@@ -386,7 +400,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const stored = getStored<Banner[]>('banners', INITIAL_BANNERS);
     return stored.map((b) => {
       const init = INITIAL_BANNERS.find((ib) => ib.id === b.id);
-      return init ? { ...b, image: init.image } : b;
+      return init ? { ...b, image: init.image } : { ...b, image: sanitizeImageUrl(b.image, 'banner') };
     });
   });
   const [financialTransactions, setFinancialTransactions] = useState<FinancialTransaction[]>(() => getStored('transactions', INITIAL_TRANSACTIONS));

@@ -41,13 +41,15 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   fit = 'crop',
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const slotAcquiredRef = useRef(false);
 
   const sanitizedPrimary = sanitizeImageUrl(src, categoryHint);
-  const optimizedPrimary = optimizeImageUrl(sanitizedPrimary, { width, height, quality, fit });
+  const optimizedPrimary = optimizeImageUrl(sanitizedPrimary, { width, height, quality, fit }, categoryHint);
   const fallbackTarget = optimizeImageUrl(
     fallbackSrc || getCategoryFallbackImage(categoryHint),
-    { width, height, quality: Math.max(65, quality - 5), fit }
+    { width, height, quality: Math.max(65, quality - 5), fit },
+    categoryHint
   );
 
   const alreadyCached = isImageCachedInSession(optimizedPrimary);
@@ -67,7 +69,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       height,
       quality,
       fit,
-    });
+    }, categoryHint);
     const cached = isImageCachedInSession(nextPrimary);
     setActiveSrc(nextPrimary);
     setTriedFallback(false);
@@ -77,6 +79,19 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       setCanFetch(true);
     }
   }, [src, width, height, quality, fit, categoryHint, priority]);
+
+  // Recover synchronously cached images where onLoad may fire before listener attachment
+  useEffect(() => {
+    const img = imgRef.current;
+    if (canFetch && img && img.complete && img.naturalWidth > 0 && status === 'loading') {
+      markImageLoaded(activeSrc);
+      setStatus('loaded');
+      if (slotAcquiredRef.current) {
+        slotAcquiredRef.current = false;
+        releaseImageSlot();
+      }
+    }
+  }, [canFetch, activeSrc, status]);
 
   // IntersectionObserver lazy-loading trigger
   useEffect(() => {
@@ -145,7 +160,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   };
 
   const srcSet = canFetch
-    ? buildImageSrcSet(triedFallback ? fallbackTarget : sanitizedPrimary, width, height, quality)
+    ? buildImageSrcSet(triedFallback ? fallbackTarget : sanitizedPrimary, width, height, quality, categoryHint)
     : undefined;
 
   const hasPosition = /\b(absolute|fixed|sticky)\b/.test(className);
@@ -171,6 +186,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       ) : (
         canFetch && (
           <img
+            ref={imgRef}
             src={activeSrc}
             srcSet={srcSet}
             sizes={sizes}

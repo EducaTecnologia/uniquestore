@@ -13,6 +13,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { UserRole } from '../types';
 import { LMStoreLogo } from './LMStoreLogo';
+import { IMG_HERO } from '../assets/mediaAssets';
 
 export const LoginView: React.FC = () => {
   const { login, setActiveView, showToast, switchRole, postLoginRedirect } = useApp();
@@ -73,7 +74,7 @@ export const LoginView: React.FC = () => {
         <div className="hidden lg:flex relative bg-stone-950 text-white p-8 sm:p-10 flex-col justify-between overflow-hidden min-h-[580px]">
           {/* Background Photography with Scrim */}
           <img
-            src="/src/assets/images/hero_unique_music_1796268331107.jpg"
+            src={IMG_HERO}
             alt="Showroom Unique Music de instrumentos musicais"
             loading="lazy"
             decoding="async"

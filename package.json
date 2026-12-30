@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build",
-    "postbuild": "mkdir -p dist/assets/aistudio && cp -f public/assets/aistudio/img_og.jpg dist/assets/aistudio/img_og.jpg",
+    "postbuild": "mkdir -p dist/assets/aistudio && cp -f public/assets/aistudio/1796267986298_c8c13e4b.jpg dist/assets/aistudio/1796267986298_c8c13e4b.jpg",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

@@ -89,7 +89,7 @@ function resolveRequestOrigin(req: express.Request): string {
 async function injectDynamicOgMeta(html: string, req: express.Request): Promise<string> {
   const origin = resolveRequestOrigin(req);
   const baseUrl = escapeHtmlAttr(`${origin}/`);
-  const ogImageUrl = escapeHtmlAttr(`${origin}/assets/aistudio/img_og.jpg`);
+  const ogImageUrl = escapeHtmlAttr(`${origin}/assets/aistudio/1796267986298_c8c13e4b.jpg`);
 
   let output = html
     .replace(/<!--\s*canonical-tag\s*-->|<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${baseUrl}" />`)
@@ -100,7 +100,7 @@ async function injectDynamicOgMeta(html: string, req: express.Request): Promise<
     .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${baseUrl}" />`)
     .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${ogImageUrl}" />`)
     .replace(/"url":\s*"[^"]*"/, `"url": "${origin}/"`)
-    .replace(/"image":\s*"[^"]*"/, `"image": "${origin}/assets/aistudio/img_og.jpg"`);
+    .replace(/"image":\s*"[^"]*"/, `"image": "${origin}/assets/aistudio/1796267986298_c8c13e4b.jpg"`);
 
   const productSlug = typeof req.query?.produto === 'string' ? req.query.produto.trim() : '';
   if (!productSlug) {
@@ -585,9 +585,9 @@ ${catalogText}`;
     return next();
   });
 
-  app.get('/assets/aistudio/img_og.jpg', (req, res, next) => {
-    const distAsset = path.resolve(__dirname, 'dist', 'assets', 'aistudio', 'img_og.jpg');
-    const publicAsset = path.resolve(__dirname, 'public', 'assets', 'aistudio', 'img_og.jpg');
+  app.get('/assets/aistudio/1796267986298_c8c13e4b.jpg', (req, res, next) => {
+    const distAsset = path.resolve(__dirname, 'dist', 'assets', 'aistudio', '1796267986298_c8c13e4b.jpg');
+    const publicAsset = path.resolve(__dirname, 'public', 'assets', 'aistudio', '1796267986298_c8c13e4b.jpg');
     const filePath = fs.existsSync(distAsset) ? distAsset : publicAsset;
     if (fs.existsSync(filePath)) {
       res.setHeader('Content-Type', 'image/jpeg');

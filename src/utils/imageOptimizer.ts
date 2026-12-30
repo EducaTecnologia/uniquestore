@@ -11,30 +11,38 @@ export interface ImageOptimizeOptions {
   fit?: 'crop' | 'max' | 'clip';
 }
 
-const IMG_HERO = '/src/assets/images/hero_unique_music_1796268331107.jpg';
-const IMG_GUITARS_AMPS = '/src/assets/images/inst_guitars_amps_1796268331876.jpg';
-const IMG_ACOUSTIC_STRINGS = '/src/assets/images/inst_acoustic_strings_1796268333063.jpg';
-const IMG_KEYS_SYNTHS = '/src/assets/images/inst_keys_synths_1796268331956.jpg';
-const IMG_DRUMS_CYMBALS = '/src/assets/images/inst_drums_cymbals_1796268332616.jpg';
-const IMG_AUDIO_WIND = '/src/assets/images/inst_audio_wind_1796268333690.jpg';
+import {
+  IMG_HERO,
+  IMG_LES_PAUL,
+  IMG_ACOUSTIC_STRINGS,
+  IMG_KEYS_SYNTHS,
+  IMG_DRUMS_CYMBALS,
+  IMG_CAT_AUDIO_PA,
+  IMG_CAT_AMPS,
+  IMG_SAX_ALTO,
+  IMG_CAT_ACESSORIOS,
+  IMG_GUITARS_AMPS,
+  isKnownMusicAssetUrl,
+  resolveLegacyAssetUrl,
+} from '../assets/mediaAssets';
 
 const VERIFIED_CATEGORY_FALLBACKS: Record<string, string> = {
-  'cat-cordas': IMG_GUITARS_AMPS,
-  'cordas': IMG_GUITARS_AMPS,
+  'cat-cordas': IMG_LES_PAUL,
+  'cordas': IMG_LES_PAUL,
   'cat-violoes': IMG_ACOUSTIC_STRINGS,
   'violoes': IMG_ACOUSTIC_STRINGS,
   'cat-teclas': IMG_KEYS_SYNTHS,
   'teclas': IMG_KEYS_SYNTHS,
   'cat-bateria': IMG_DRUMS_CYMBALS,
   'bateria': IMG_DRUMS_CYMBALS,
-  'cat-audio': IMG_AUDIO_WIND,
-  'audio': IMG_AUDIO_WIND,
-  'cat-amps': IMG_GUITARS_AMPS,
-  'amps': IMG_GUITARS_AMPS,
-  'cat-sopro': IMG_AUDIO_WIND,
-  'sopro': IMG_AUDIO_WIND,
-  'cat-acessorios': IMG_ACOUSTIC_STRINGS,
-  'acessorios': IMG_ACOUSTIC_STRINGS,
+  'cat-audio': IMG_CAT_AUDIO_PA,
+  'audio': IMG_CAT_AUDIO_PA,
+  'cat-amps': IMG_CAT_AMPS,
+  'amps': IMG_CAT_AMPS,
+  'cat-sopro': IMG_SAX_ALTO,
+  'sopro': IMG_SAX_ALTO,
+  'cat-acessorios': IMG_CAT_ACESSORIOS,
+  'acessorios': IMG_CAT_ACESSORIOS,
   'banner': IMG_HERO,
   'default': IMG_GUITARS_AMPS,
 };
@@ -47,11 +55,14 @@ export function getCategoryFallbackImage(hint?: string): string {
   if (!hint) return VERIFIED_CATEGORY_FALLBACKS.default;
   const lower = hint.toLowerCase();
   if (VERIFIED_CATEGORY_FALLBACKS[lower]) return VERIFIED_CATEGORY_FALLBACKS[lower];
-  if (lower.includes('viol') || lower.includes('acust') || lower.includes('encordo') || lower.includes('acess')) return IMG_ACOUSTIC_STRINGS;
-  if (lower.includes('guit') || lower.includes('baix') || lower.includes('amp') || lower.includes('pedal') || lower.includes('cord')) return IMG_GUITARS_AMPS;
+  if (lower.includes('encordo') || lower.includes('acess') || lower.includes('case') || lower.includes('cabo')) return IMG_CAT_ACESSORIOS;
+  if (lower.includes('viol') || lower.includes('acust')) return IMG_ACOUSTIC_STRINGS;
+  if (lower.includes('amp') || lower.includes('pedal')) return IMG_CAT_AMPS;
+  if (lower.includes('guit') || lower.includes('baix') || lower.includes('cord')) return IMG_LES_PAUL;
   if (lower.includes('tecl') || lower.includes('pian') || lower.includes('sint') || lower.includes('org')) return IMG_KEYS_SYNTHS;
   if (lower.includes('bat') || lower.includes('perc') || lower.includes('prat') || lower.includes('caj')) return IMG_DRUMS_CYMBALS;
-  if (lower.includes('aud') || lower.includes('mic') || lower.includes('fone') || lower.includes('inter') || lower.includes('sax') || lower.includes('sopr')) return IMG_AUDIO_WIND;
+  if (lower.includes('sax') || lower.includes('sopr') || lower.includes('orquest')) return IMG_SAX_ALTO;
+  if (lower.includes('aud') || lower.includes('mic') || lower.includes('fone') || lower.includes('inter') || lower.includes('mesa')) return IMG_CAT_AUDIO_PA;
   if (lower.includes('banner') || lower.includes('hero')) return IMG_HERO;
   return VERIFIED_CATEGORY_FALLBACKS.default;
 }
@@ -61,6 +72,16 @@ export function sanitizeImageUrl(rawUrl?: string, categoryHint?: string): string
     return getCategoryFallbackImage(categoryHint);
   }
   const trimmed = rawUrl.trim();
+  const resolvedLegacy = resolveLegacyAssetUrl(trimmed);
+  if (resolvedLegacy !== trimmed) {
+    return resolvedLegacy;
+  }
+  if (isKnownMusicAssetUrl(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/src/assets/')) {
+    return getCategoryFallbackImage(categoryHint);
+  }
   for (const [brokenId] of Object.entries(KNOWN_BROKEN_URL_MAP)) {
     if (trimmed.includes(brokenId)) {
       return getCategoryFallbackImage(categoryHint);
@@ -69,8 +90,8 @@ export function sanitizeImageUrl(rawUrl?: string, categoryHint?: string): string
   return trimmed;
 }
 
-export function optimizeImageUrl(rawUrl: string, options: ImageOptimizeOptions): string {
-  const safeUrl = sanitizeImageUrl(rawUrl);
+export function optimizeImageUrl(rawUrl: string, options: ImageOptimizeOptions, categoryHint?: string): string {
+  const safeUrl = sanitizeImageUrl(rawUrl, categoryHint);
 
   if (safeUrl.startsWith('data:') || safeUrl.startsWith('blob:') || safeUrl.startsWith('/')) {
     return safeUrl;
@@ -79,7 +100,7 @@ export function optimizeImageUrl(rawUrl: string, options: ImageOptimizeOptions):
   try {
     const parsed = new URL(safeUrl);
     if (parsed.hostname.includes('images.unsplash.com')) {
-      return getCategoryFallbackImage();
+      return getCategoryFallbackImage(categoryHint);
     }
     return safeUrl;
   } catch {
@@ -91,9 +112,10 @@ export function buildImageSrcSet(
   rawUrl: string,
   _baseWidth: number,
   _baseHeight?: number,
-  _quality = 75
+  _quality = 75,
+  categoryHint?: string
 ): string | undefined {
-  const safeUrl = sanitizeImageUrl(rawUrl);
+  const safeUrl = sanitizeImageUrl(rawUrl, categoryHint);
   if (safeUrl.startsWith('/')) return undefined;
   return undefined;
 }

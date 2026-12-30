@@ -17,6 +17,12 @@ import { ProductCard } from './ProductCard';
 import { BrandMarqueeSection } from './BrandMarqueeSection';
 import { SmartAIAssistantModal } from './SmartAIAssistantModal';
 import { OptimizedImage } from './OptimizedImage';
+import {
+  IMG_GUITARS_AMPS,
+  IMG_RED_STAGE_PIANO,
+  IMG_DRUMS_CYMBALS,
+  IMG_CAT_AUDIO_PA,
+} from '../assets/mediaAssets';
 
 export const HomeView: React.FC = () => {
   const { products, setSelectedCategorySlug, setActiveView, setSearchQuery, showToast, t, openUnifiedAssistant } = useApp();
@@ -235,7 +241,7 @@ export const HomeView: React.FC = () => {
             className="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 text-white cursor-pointer border border-slate-200"
           >
             <OptimizedImage
-              src="/src/assets/images/inst_guitars_amps_1796268331876.jpg"
+              src={IMG_GUITARS_AMPS}
               alt="Guitarras, Baixos e Amplificadores"
               width={640}
               height={480}
@@ -258,7 +264,7 @@ export const HomeView: React.FC = () => {
             className="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 text-white cursor-pointer border border-slate-200"
           >
             <OptimizedImage
-              src="/src/assets/images/inst_keys_synths_1796268331956.jpg"
+              src={IMG_RED_STAGE_PIANO}
               alt="Teclados e Pianos Digitais"
               width={640}
               height={480}
@@ -281,7 +287,7 @@ export const HomeView: React.FC = () => {
             className="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 text-white cursor-pointer border border-slate-200"
           >
             <OptimizedImage
-              src="/src/assets/images/inst_drums_cymbals_1796268332616.jpg"
+              src={IMG_DRUMS_CYMBALS}
               alt="Baterias e Pratos"
               width={640}
               height={480}
@@ -304,8 +310,8 @@ export const HomeView: React.FC = () => {
             className="group relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 text-white cursor-pointer border border-slate-200"
           >
             <OptimizedImage
-              src="/src/assets/images/inst_audio_wind_1796268333690.jpg"
-              alt="Áudio Profissional e Sopro"
+              src={IMG_CAT_AUDIO_PA}
+              alt="Áudio Profissional e Estúdio"
               width={640}
               height={480}
               quality={75}

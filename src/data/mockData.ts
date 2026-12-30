@@ -14,11 +14,20 @@ import {
 } from '../types';
 import { CONSTRUCTION_PRODUCTS, CONSTRUCTION_BANNERS } from './constructionProducts';
 
-const IMG_GUITARS_AMPS = '/src/assets/images/inst_guitars_amps_1796268331876.jpg';
-const IMG_ACOUSTIC_STRINGS = '/src/assets/images/inst_acoustic_strings_1796268333063.jpg';
-const IMG_KEYS_SYNTHS = '/src/assets/images/inst_keys_synths_1796268331956.jpg';
-const IMG_DRUMS_CYMBALS = '/src/assets/images/inst_drums_cymbals_1796268332616.jpg';
-const IMG_AUDIO_WIND = '/src/assets/images/inst_audio_wind_1796268333690.jpg';
+import {
+  IMG_LES_PAUL,
+  IMG_KEYS_SYNTHS,
+  IMG_DRUMS_CYMBALS,
+  IMG_CAT_AUDIO_PA,
+  IMG_CAT_AMPS,
+  IMG_SAX_ALTO,
+  IMG_CAT_ACESSORIOS,
+  IMG_FOCUSRITE,
+  IMG_HEADPHONES,
+  IMG_STRINGS_DADDARIO,
+  IMG_STRAT,
+  IMG_DIGITAL_PIANO,
+} from '../assets/mediaAssets';
 
 export const INITIAL_USERS: User[] = [
   {
@@ -160,7 +169,7 @@ export const CATEGORIES: Category[] = [
     slug: 'cordas-guitarras-violoes',
     description: 'Guitarras Fender, Gibson, Ibanez e Tagima, violões Taylor, Martin e Giannini, além de contrabaixos ativos e passivos regulados.',
     iconName: 'Music',
-    image: IMG_GUITARS_AMPS,
+    image: IMG_LES_PAUL,
     itemCount: 86,
     featured: true,
     subcategories: [
@@ -205,7 +214,7 @@ export const CATEGORIES: Category[] = [
     slug: 'audio-profissional-estudio',
     description: 'Interfaces Focusrite Scarlett, microfones Shure e Sennheiser, fones Audio-Technica, mesas Behringer e caixas ativas JBL.',
     iconName: 'Headphones',
-    image: IMG_AUDIO_WIND,
+    image: IMG_CAT_AUDIO_PA,
     itemCount: 112,
     featured: true,
     subcategories: [
@@ -220,7 +229,7 @@ export const CATEGORIES: Category[] = [
     slug: 'amplificadores-pedais',
     description: 'Amplificadores valvulados Marshall e Fender, caixas 4x12, pedais compactos e pedaleiras digitais Boss GX/GT.',
     iconName: 'Volume2',
-    image: IMG_GUITARS_AMPS,
+    image: IMG_CAT_AMPS,
     itemCount: 49,
     featured: true,
     subcategories: [
@@ -234,7 +243,7 @@ export const CATEGORIES: Category[] = [
     slug: 'sopro-orquestra',
     description: 'Saxofones Selmer Paris e Yamaha YAS, clarinetes, trompetes, flautas e boquilhas selecionadas para concerto e banda.',
     iconName: 'Mic',
-    image: IMG_AUDIO_WIND,
+    image: IMG_SAX_ALTO,
     itemCount: 38,
     featured: true,
     subcategories: [
@@ -248,7 +257,7 @@ export const CATEGORIES: Category[] = [
     slug: 'acessorios-cordas-cases',
     description: "Encordoamentos D'Addario NYXL e Ernie Ball Slinky, cabos blindados, correias, suportes, palhetas e hardcases.",
     iconName: 'Radio',
-    image: IMG_ACOUSTIC_STRINGS,
+    image: IMG_CAT_ACESSORIOS,
     itemCount: 145,
     featured: true,
     subcategories: [
@@ -320,7 +329,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-aud-1',
         productName: 'Interface de Áudio USB-C Focusrite Scarlett 2i2 4ª Geração Vermelha',
-        productImage: IMG_AUDIO_WIND,
+        productImage: IMG_FOCUSRITE,
         unit: 'un',
         unitPrice: 1490.00,
         quantity: 1,
@@ -330,7 +339,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-aud-3',
         productName: 'Fone de Referência para Estúdio Audio-Technica ATH-M50x Preto',
-        productImage: IMG_AUDIO_WIND,
+        productImage: IMG_HEADPHONES,
         unit: 'un',
         unitPrice: 1229.00,
         quantity: 1,
@@ -340,7 +349,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-ace-1',
         productName: "Encordoamento Guitarra D'Addario NYXL 0.10-0.46 Regular Light",
-        productImage: IMG_ACOUSTIC_STRINGS,
+        productImage: IMG_STRINGS_DADDARIO,
         unit: 'cx',
         unitPrice: 99.90,
         quantity: 2,
@@ -415,7 +424,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-cor-1',
         productName: 'Guitarra Fender Player II Stratocaster HSS 3-Color Sunburst',
-        productImage: IMG_GUITARS_AMPS,
+        productImage: IMG_STRAT,
         unit: 'un',
         unitPrice: 7190.00,
         quantity: 1,
@@ -477,7 +486,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-tec-1',
         productName: 'Piano Digital Yamaha P-225B 88 Teclas Pesadas GHC Preto com Pedal',
-        productImage: IMG_KEYS_SYNTHS,
+        productImage: IMG_DIGITAL_PIANO,
         unit: 'un',
         unitPrice: 4690.00,
         quantity: 1,

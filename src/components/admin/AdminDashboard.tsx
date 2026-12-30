@@ -16,6 +16,15 @@ import { useApp } from '../../context/AppContext';
 import { Product } from '../../types';
 import { OptimizedImage } from '../OptimizedImage';
 import { LMStoreLogo } from '../LMStoreLogo';
+import {
+  IMG_LES_PAUL,
+  IMG_KEYS_SYNTHS,
+  IMG_DRUMS_CYMBALS,
+  IMG_CAT_AUDIO_PA,
+  IMG_CAT_AMPS,
+  IMG_SAX_ALTO,
+  IMG_CAT_ACESSORIOS,
+} from '../../assets/mediaAssets';
 
 const CATEGORY_OPTIONS = [
   { id: 'cat-cordas', name: 'Cordas: Guitarras, Baixos e Violões' },
@@ -30,14 +39,19 @@ const CATEGORY_OPTIONS = [
 const getDefaultImageByCategory = (categoryId: string): string => {
   switch (categoryId) {
     case 'cat-teclas':
-      return '/src/assets/images/inst_keys_synths_1796268331956.jpg';
+      return IMG_KEYS_SYNTHS;
     case 'cat-bateria':
-      return '/src/assets/images/inst_drums_cymbals_1796268332616.jpg';
+      return IMG_DRUMS_CYMBALS;
     case 'cat-audio':
+      return IMG_CAT_AUDIO_PA;
+    case 'cat-amps':
+      return IMG_CAT_AMPS;
     case 'cat-sopro':
-      return '/src/assets/images/inst_audio_wind_1796268333690.jpg';
+      return IMG_SAX_ALTO;
+    case 'cat-acessorios':
+      return IMG_CAT_ACESSORIOS;
     default:
-      return '/src/assets/images/inst_guitars_amps_1796268331876.jpg';
+      return IMG_LES_PAUL;
   }
 };
 

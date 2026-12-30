@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { OptimizedImage } from './OptimizedImage';
+import { IMG_HERO } from '../assets/mediaAssets';
 
 export const HeroCarousel: React.FC = () => {
   const { banners, setActiveView, setSelectedCategorySlug, setSearchQuery } = useApp();
@@ -120,7 +121,7 @@ export const HeroCarousel: React.FC = () => {
             quality={85}
             priority={true}
             categoryHint="banner"
-            fallbackSrc="/src/assets/images/hero_unique_music_1796268331107.jpg"
+            fallbackSrc={IMG_HERO}
             className="w-full h-full bg-[#0a0f1d]"
             imgClassName="w-full h-full object-cover object-center transition-transform duration-700"
           />
